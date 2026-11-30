@@ -18,10 +18,7 @@ class Model(torch.nn.Module):
             kwargs.update({'out_indices': out_indices})
 
         ## RGB backbone
-        if rgb_backbone_name is 'vit_base_patch8_224_dino':
-            self.rgb_backbone = timm.create_model(model_name='vit_base_patch8_224.dino', pretrained=True,**kwargs)
-        elif rgb_backbone_name is 'vit_base_patch8_224_in21k':
-            self.rgb_backbone = timm.create_model(model_name='vit_base_patch8_224.augreg_in21k', pretrained=True,**kwargs)
+        self.rgb_backbone = timm.create_model(model_name=rgb_backbone_name, pretrained=True,**kwargs)
         
         ## XYZ backbone
         if xyz_backbone_name=='Point_MAE':
@@ -45,7 +42,10 @@ class Model(torch.nn.Module):
             x = self.rgb_backbone.blocks(x)
         x = self.rgb_backbone.norm(x)
 
-        feat = x[:,1:].permute(0, 2, 1).view(1, -1, 28, 28)
+        #feat = x[:,1:].permute(0, 2, 1).view(1, -1, 28, 28)
+        n = x[:, 1:].shape[1]
+        h = w = int(n ** 0.5)
+        feat = x[:, 1:].permute(0, 2, 1).reshape(x.shape[0], -1, h, w)
         return feat
 
     def forward(self, rgb, infra, xyz):
