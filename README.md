@@ -132,9 +132,11 @@ conda activate MulSen_AD
 
 Clone the repository and install dependencies:
 ```
-$ git clone https://github.com/ZZZBBBZZZ/MulSen-AD.git
-$ cd MulSen-AD
-$ pip install -r requirements.txt
+git clone https://github.com/ZZZBBBZZZ/MulSen-AD.git
+cd MulSen-AD
+conda install git
+pip install -r requirements1.txt
+pip install -r requirements2.txt
 ```  
 
 
@@ -151,8 +153,11 @@ datasets
 
 Train and test with the following command:
 ```
-$ python Test.py --method_name PC+RGB+Infra+gating --dataset_path ./datasets/mulsen_datasets --output_dir ./output_dir
+$ python Test.py --method_name PC+RGB+Infra+gating --rgb_backbone_name vit_base_patch8_224.dino --dataset_path ./datasets/MulSen_AD --output_dir ./output_dir
 ```
+
+
+Refer to start.sh file for other available commands.
 ## 5 Mulsen-AD Benchmark
 Due to space limit, detailed Mulsen-AD bench can refer to Tab4&Tab5 in our [[Paper](https://arxiv.org/abs/2412.14592)]
 ## 6 To use our dataset for Single 3D Anomaly Detection
