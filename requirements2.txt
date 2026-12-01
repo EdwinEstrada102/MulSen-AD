@@ -1,0 +1,3 @@
+KNN_CUDA @ git+https://github.com/rjsoohoo/KNN_CUDA_reborn.git@993a26e9005c4228084d23116cc164bb684ed908
+pointnet2_ops @ git+https://github.com/rjsoohoo/Pointnet2_PyTorch.git@b5ceb6d9ca0467ea34beb81023f96ee82228f626#subdirectory=pointnet2_ops_lib
+setuptools<74
