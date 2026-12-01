@@ -1,5 +1,6 @@
-# Multi-Sensor Object Anomaly Detection: Unifying Appearance, Geometry, and Internal Properties
-## [[Project Page](https://zzzbbbzzz.github.io/MulSen_AD/index.html)] [[Arxiv](https://arxiv.org/abs/2412.14592)] [[Dataset](https://huggingface.co/datasets/orgjy314159/MulSen_AD/tree/main)]
+# ECE 4990 Final Project
+>This project is forked from and based on:
+## Multi-Sensor Object Anomaly Detection: Unifying Appearance, Geometry, and Internal Properties [[GitHub Repo](https://github.com/MapleBoat/MulSen-AD)] [[Project Page](https://mapleboat.github.io/MulSen_AD/index.html)] [[ArXiv](https://arxiv.org/abs/2412.14592)] [[Dataset](https://huggingface.co/datasets/orgjy314159/MulSen_AD/tree/main)]
 
 ## Table of Contents
 - Abstract
@@ -20,24 +21,24 @@
 - Single Image/Infrared Benchmark
 
 ## 1. Abstract
->Object anomaly detection is essential for industrial quality inspection, yet traditional single-sensor methods face critical limitations. They fail to capture the wide range of anomaly types, as single sensors are often constrained to either external appearance, geometric structure, or internal properties. To overcome these challenges, we introduce **MulSen-AD**, the first high-resolution, multi-sensor anomaly detection dataset tailored for industrial applications. MulSen-AD unifies data from **RGB cameras, laser scanners, and lock-in infrared thermography**, effectively capturing external appearance, geometric deformations, and internal defects. The dataset spans 15 industrial products with diverse, real-world anomalies. We also present MulSen-AD Bench, a benchmark designed to evaluate multi-sensor methods, and propose MulSen-TripleAD, a decision-level fusion algorithm that integrates these three modalities for robust, unsupervised object anomaly detection. Our experiments demonstrate that multi-sensor fusion substantially outperforms single-sensor approaches, achieving 96.1\% AUROC in object-level detection accuracy. These results highlight the importance of integrating multi-sensor data for comprehensive industrial anomaly detection. 
+>Object anomaly detection is essential for industrial quality inspection, yet traditional single-sensor methods face critical limitations. They fail to capture the wide range of anomaly types, as single sensors are often constrained to either external appearance, geometric structure, or internal properties. To overcome these challenges, we introduce **MulSen-AD**, the first high-resolution, multi-sensor anomaly detection dataset tailored for industrial applications. MulSen-AD unifies data from **RGB cameras, laser scanners, and lock-in infrared thermography**, effectively capturing external appearance, geometric deformations, and internal defects. The dataset spans 15 industrial products with diverse, real-world anomalies. This project presents MulSen-AD Bench, a benchmark designed to evaluate multi-sensor methods, and proposes MulSen-TripleAD, a decision-level fusion algorithm that integrates these three modalities for robust, unsupervised object anomaly detection. Experiments demonstrate that multi-sensor fusion substantially outperforms single-sensor approaches, achieving 96.1\% AUROC in object-level detection accuracy. These results highlight the importance of integrating multi-sensor data for comprehensive industrial anomaly detection. 
 
 
 
-## 2. Mulsen AD dataset
+## 2. MulSen-AD Dataset
 
 ### 2.1 Collection Pipeline
-MulSen-AD includes **infrared images**(gray-scale images) by lock-in infrared thermography, **RGB images** acquired by cameras and **high-resolution 3D point clouds** by laser scanners. The following figure shows the data collection pipeline, the pink ’Piggy’ object serves as the example for data collection.
+MulSen-AD includes **infrared images** (gray-scale images) by lock-in infrared thermography, **RGB images** acquired by cameras and **high-resolution 3D point clouds** by laser scanners. The following figure shows the data collection pipeline, the pink ’Piggy’ object serves as the example for data collection.
 
 ![piplien](./img/device.png)
 
 ### 2.2 Object Categories
-We selected 15 objects made by different materials, including metal, plastic, fiber, rubber, semiconductor and composite materials, with different shapes, sizes and colors.
+The MulSen-AD dataset includes a collection of 15 objects which are constructed out of different materials, including metal, plastic, fiber, rubber, semiconductor and composite materials, with different shapes, sizes, and colors. The collection includes 'button cell', 'capsule', 'cotton', 'cube', 'flat pad', 'light', 'nut', 'piggy', 'plastic cylinder', 'screen', 'screw', 'solar panel', 'spring pad', 'toothbrush', and 'zipper'.
 
 ![piplien](./img/cases.png)
 
 ### 2.3 Anomaly Types
-we manually created 14 types of anomalies, including cracks, holes, squeeze, external and internal broken, creases, scratches, foreign bodies, label, bent, color, open, substandard, and internal detachments. The anomalies are designed to closely resemble real industrial situations, with a wide distribution of types, including **surface, internal, and 3D geometric anomalies**. 
+The objects were manually altered to have a total 14 types of anomalies and were labeled/categorized accordingly.  Anomaly types include 'crack', 'hole', 'squeeze', 'broken', 'broken inside', 'broken outside', 'crease', 'scratch', 'foreign body', 'label', 'bent', 'color', 'open', 'substandard', and 'detachment inside'. The anomalies were designed to simulate real industrial situations, with a wide distribution of types, including **surface, internal, and 3D geometric anomalies**. 
 
 <!-- Capsule： -->
 
@@ -53,33 +54,33 @@ we manually created 14 types of anomalies, including cracks, holes, squeeze, ext
 
 ![Light](./img/Piggy.jpg)
 
-*More samples can be found on the [website](https://zzzbbbzzz.github.io/MulSen_AD/index.html).
+*More samples can be found on the [website](https://mapleboat.github.io/MulSen_AD/index.html).
 
 ### 2.4 Data Directory
 
 - **Note:** Object-level labels are stored in the `RGB/GT/[anomaly_type]/data.csv` file, where `[anomaly_type]` should be replaced with the actual exception type.
 ```
-MulSen_AD
+MulSen_AD.rar
 ├── capsule                              ---Object class folder.
     ├── RGB                              ---RGB images
-        ├── train                        ---A training set of RGB images
+        ├── train                        ---Training dataset of RGB images of object, such as capsule
             ├── 0.png
             ...
-        ├── test                         ---A test set of RGB images
-            ├── hole                     ---Types of anomalies, such as hole. 
+        ├── test                         ---Testing dataset of RGB images of object, such as capsule
+            ├── hole                     ---Type of anomaly, such as hole. 
                 ├── 0.png
                 ...
-            ├── crack                    ---Types of anomalies, such as crack.
+            ├── crack                    ---Type of anomaly, such as crack.
                 ├── 0.png
                 ...
-            ├── good                     ---RGB images without anomalies.
+            ├── good                     ---RGB images of object, such as capsule, without anomalies.
                 ├── 0.png
                 ...
             ...
-        ├── GT                           ---GT segmentation mask for various kinds of anomalies.
+        ├── GT                           ---Ground truth segmentation mask for anomaly's location on object
             ├── hole
                 ├── 0.png
-                ├── data.csv             ---Label information
+                ├── data.csv             ---Label information (0 = no GT available for sensor type, 1 = GT is available)
                 ...
             ├── crack
                 ├── 0.png
@@ -89,14 +90,16 @@ MulSen_AD
                 ├── data.csv
             ...
         ...
-    ├── Infrared                        ---Infrared images
+    ├── Infrared                        ---Infrared images of object, such as capsule
         ├── train
         ├── test
         ├── GT
-    ├── Pointcloud                      ---Point Clouds
+    ├── Pointcloud                      ---Point cloud maps of object, such as capsule
         ├── train
         ├── test
         ├── GT
+            ├── hole
+                ├── 0.txt              ---3D coordinates of anomalous region on object's point cloud map
 ├── cotton                             ---Object class folder.                      
     ... 
 ...
@@ -120,44 +123,49 @@ After download, put the checkpoint file in `./checkpoints` folder.
 
 
 
-## 4. Getting Started in the MulSen-AD Setup
+## 4. Getting Started
+Requirements:
+- NVIDIA GPU
+- Install [Visual Studio 2019](https://aka.ms/vs/16/release/vs_community.exe) and the workload for "Desktop development with C++" which will have the necessary components included in it, such as MSVC compiler (cl.exe)
+- Install a version of [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) that is compatible with system's GPU (try checking [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) to find compatible versions) and add to system environment's `PATH`
+- Install conda through Anaconda or Miniconda from [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)
 
-
-### 4.1 Installation
-To start, I recommend to create an environment using conda:
+### 4.1 Setup
+Create an environment using conda:
 ```
 conda create -n MulSen_AD python=3.8
 conda activate MulSen_AD
+conda install git
 ```
 
 Clone the repository and install dependencies:
 ```
-git clone https://github.com/ZZZBBBZZZ/MulSen-AD.git
+git clone https://github.com/EdwinEstrada102/MulSen-AD.git
 cd MulSen-AD
-conda install git
 pip install -r requirements1.txt
 pip install -r requirements2.txt
 ```  
 
 
 ### 4.2 Train and Test
-Firstly, please ensure that the dataset and checkpoints have been downloaded and placed in the corresponding folders. The file format is like this:
+Ensure that the dataset and checkpoints have been downloaded and placed in the corresponding folders. The file format is like this:
 ```
-checkpoints
- └ pointmae_pretrain.pth
-datasets
- └ MulSen_AD
-    └...
+MulSen-AD
+ └ checkpoints
+    └ pointmae_pretrain.pth
+ └ datasets
+    └ MulSen_AD
+       └...
+ └...
 ```
 
 
 Train and test with the following command:
 ```
-$ python Test.py --method_name PC+RGB+Infra+gating --rgb_backbone_name vit_base_patch8_224.dino --dataset_path ./datasets/MulSen_AD --output_dir ./output_dir
+python Test.py --method_name PC+RGB+Infra+gating --rgb_backbone_name vit_base_patch8_224.dino --dataset_path ./datasets/MulSen_AD --output_dir ./output_dir
 ```
+Refer to start.sh file for other possible commands.
 
-
-Refer to start.sh file for other available commands.
 ## 5 Mulsen-AD Benchmark
 Due to space limit, detailed Mulsen-AD bench can refer to Tab4&Tab5 in our [[Paper](https://arxiv.org/abs/2412.14592)]
 ## 6 To use our dataset for Single 3D Anomaly Detection
