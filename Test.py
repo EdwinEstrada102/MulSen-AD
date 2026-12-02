@@ -107,7 +107,7 @@ if __name__ == '__main__':
                         choices=["multiple", "single"],
                         help='memory bank mode: "multiple", "single".')
     parser.add_argument('--rgb_backbone_name', default='vit_base_patch8_224_dino', type=str, 
-                        choices=['vit_base_patch8_224_dino', 'vit_base_patch8_224', 'vit_base_patch8_224_in21k', 'vit_small_patch8_224_dino'],
+                        #choices=['vit_base_patch8_224_dino', 'vit_base_patch8_224', 'vit_base_patch8_224_in21k', 'vit_small_patch8_224_dino'],
                         help='Timm checkpoints name of RGB backbone.')
     parser.add_argument('--xyz_backbone_name', default='Point_MAE', type=str, choices=['Point_MAE', 'Point_Bert'],
                         help='Checkpoints name of RGB backbone[Point_MAE, Point_Bert].')
