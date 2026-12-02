@@ -126,8 +126,12 @@ After download, put the checkpoint file in `./checkpoints` folder.
 ## 4. Getting Started
 Requirements:
 - NVIDIA GPU
-- Install [Visual Studio 2019](https://aka.ms/vs/16/release/vs_community.exe) and the workload for "Desktop development with C++" which will have the necessary components included in it, such as MSVC compiler (cl.exe)
-- Install a version of [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) that is compatible with system's GPU (try checking [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) to find compatible versions) and add to system environment's `PATH`
+  - Our project ran on two Windows computers: one had RTX 3060 and the other had GTX 1050
+- If using Windows, install Microsoft Visual Studio's C++ build tools and MSVC compiler
+  - Our project used [Visual Studio 2019 Community](https://aka.ms/vs/16/release/vs_community.exe), specifically the workload for "Desktop development with C++" and its included components
+  - Add locations of `cl.exe` and `cmake.exe` to `PATH` in system's environment variables
+- Install a version of [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) that is compatible with system's GPU (check [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) to find compatible versions) and add location of `nvcc.exe` to system environment's `PATH`
+  - Our project used [CUDA Toolkit 11.3](https://developer.nvidia.com/cuda-11.3.0-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exe_local)
 - Install conda through Anaconda or Miniconda from [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)
 
 ### 4.1 Setup
@@ -138,14 +142,18 @@ conda activate MulSen_AD
 conda install git
 ```
 
-Clone the repository and install dependencies:
+Clone the repository:
 ```
 git clone https://github.com/EdwinEstrada102/MulSen-AD.git
 cd MulSen-AD
+```  
+Since our project used CUDA 11.3, the contents of `requirements1.txt` has `cu113` included in the top line's URL and lines for the `torch` and `torchvision` packages which indicates built-in CUDA support for these PyTorch packages. If you have an older GPU that isn't compatible with 11.3, your system might not be capable of running this project. If you have a newer GPU that is incompatible with 11.3, you must change the text to package versions of `torch`, `torchvision`, and built-in CUDA that are compatible each other and your system. After any necessary changes, save the text files.
+
+Install dependencies:
+```
 pip install -r requirements1.txt
 pip install -r requirements2.txt
 ```  
-
 
 ### 4.2 Train and Test
 Ensure that the dataset and checkpoints have been downloaded and placed in the corresponding folders. The file format is like this:
