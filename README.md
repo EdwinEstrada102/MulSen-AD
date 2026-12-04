@@ -122,7 +122,7 @@ This project is forked from and based on:
 > 
 > 
 > 
-The above blockquote was the work of the original MulSen-AD authors. The setup instructions below are for running our project:
+The above blockquote was the work of the original MulSen-AD authors. Ensure that the dataset and checkpoint file are downloaded from above, then, follow the setup instructions below for running our project:
 
 ## 4. Getting Started
 Requirements:
