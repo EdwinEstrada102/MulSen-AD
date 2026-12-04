@@ -173,7 +173,7 @@ Train and test with the following command:
 ```
 python Test.py --method_name PC+RGB+Infra+gating --rgb_backbone_name vit_base_patch8_224.dino --dataset_path ./datasets/MulSen_AD --output_dir ./output_dir
 ```
-Refer to start.sh file for other possible commands.
+Refer to start.sh file for other possible commands including the different feature extractor models we used (vit_base_patch8_224_in21k, vit_base_patch14_dinov2.lvd142m, vit_base_patch16_224.dino, vit_small_patch8_224.dino).
 
 The below blockquote is a continuation of the original MulSen-AD authors' contribution:
 > 
