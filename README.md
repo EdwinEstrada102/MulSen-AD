@@ -136,6 +136,7 @@ Requirements:
 - Install conda through Anaconda or Miniconda from [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)
 
 ### 4.1 Setup
+Use Anaconda Prompt, Windows Command Prompt, or a similar application to type commands.
 Create an environment using conda:
 ```
 conda create -n MulSen_AD python=3.8
