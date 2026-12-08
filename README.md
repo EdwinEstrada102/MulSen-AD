@@ -134,6 +134,7 @@ Requirements:
 - Install a version of [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) that is compatible with system's GPU (check [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) to find compatible versions) and add location of `nvcc.exe` to system environment's `PATH`
   - Our project used [CUDA Toolkit 11.3](https://developer.nvidia.com/cuda-11.3.0-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exe_local)
 - Install conda through Anaconda or Miniconda from [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)
+- The installation files for the applications we used (Visual Studio 2019 Community, CUDA Toolkit 11.3, Anaconda) have been stored in [here](https://drive.google.com/drive/folders/1A4GqMSu4bosp4gOvM9dHbBqc6G5XGnNI?usp=sharing) if they become inaccessible online.
 
 ### 4.1 Setup
 Use Anaconda Prompt, Windows Command Prompt, or a similar application to type commands.
