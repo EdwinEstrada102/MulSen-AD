@@ -122,7 +122,7 @@ This project is forked from and based on:
 > 
 > 
 > 
-The above blockquote was the work of the original MulSen-AD authors. Ensure that the dataset and checkpoint file are downloaded from above, then, follow the setup instructions below for running our project:
+The above blockquote was the work of the original MulSen-AD authors. If the above download links have become inaccessible, try finding and downloading `MulSen_AD.rar` and `pointmae_pretrain.pth` from [here](https://drive.google.com/drive/folders/1A4GqMSu4bosp4gOvM9dHbBqc6G5XGnNI?usp=sharing). That link also archives the pretrained weights for some timm models if you want them to load from offline rather than from online, but they are unnecessary and will require changes to `models.py` code to use. Ensure that the dataset and checkpoint file are set up as described from above, then, follow the setup instructions below for running our project:
 
 ## 4. Getting Started
 Requirements:
